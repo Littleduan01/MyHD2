@@ -11,4 +11,3 @@
 | GeckoMesh 网格渲染 | Bay4lly · [GeckoMesh 1.1](https://www.curseforge.com/minecraft/mc-mods/geckomesh)（含 MC 1.21.1 / NeoForge 适配补丁） | [MIT · © 2026 Bay4lly](licenses/GeckoMesh-LICENSE.txt) |
 | 增援图标 | Dogo314 · 增援原图稿 | 由项目方提供，具体许可范围待核 |
 | 战备球 | MyHD2 项目自制 | 项目自制 |
-| 原创配乐与音效 | MyHD2 · 《起航之前》《黑岩平原》《最后一班》及 16 个音效 | 由 AI 辅助编写的合成程序生成，未使用原作音频采样 |
