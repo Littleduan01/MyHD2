@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# MyHD2 轻量级 CLI 安装器 (Linux / macOS)
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+INSTALLER="$SCRIPT_DIR/install.sh"
+RELEASE_VER="${MYHD2_VERSION:-v0.1.0-rc1}"
+GIT_OWNER="${MYHD2_OWNER:-Littleduan01}"
+PROTO="https:"
+HOST_RAW="raw.githubusercontent.com"
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" || "${1:-}" == "help" ]]; then
+  echo "MyHD2 轻量级 CLI 安装器 ($RELEASE_VER)"
+  echo "用法: ./myhd2-cli [server] [目标目录]"
+  echo "      ./myhd2-cli verify [目标目录]"
+  echo "      ./myhd2-cli rollback [目标目录]"
+  exit 0
+fi
+
+if [[ ! -f "$INSTALLER" ]]; then
+  INSTALLER="/tmp/myhd2-install-$RELEASE_VER.sh"
+  curl -fsSL "${PROTO}//${HOST_RAW}/${GIT_OWNER}/MyHD2/${RELEASE_VER}/install.sh" -o "$INSTALLER"
+  chmod +x "$INSTALLER"
+fi
+
+exec bash "$INSTALLER" "${@:-server}"

@@ -1,0 +1,446 @@
+{
+  "product": "MyHD2",
+  "releaseVersion": "v0.1.0-rc1",
+  "channel": "rc",
+  "releasedUtc": "2026-12-31T11:00:00Z",
+  "baseline": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.249",
+    "youer": "1.21.1-9fc7b42a",
+    "velocity": "3.5.1",
+    "java": 21,
+    "mysql": "8.0.42",
+    "bedrockSupport": "ViaProxy 3.5.1 + Floodgate 2.2.5 + HD2BedrockBridge"
+  },
+  "credits": [
+    {
+      "work": "星图辉光",
+      "author": "create-xiaoyu",
+      "license": "MIT"
+    },
+    {
+      "work": "粒子素材",
+      "author": "Superkat32 / ENC_Euphony",
+      "license": "MIT"
+    },
+    {
+      "work": "GeckoMesh 网格渲染",
+      "author": "Bay4lly",
+      "license": "MIT"
+    },
+    {
+      "work": "增援图标",
+      "author": "Dogo314",
+      "license": "项目方提供"
+    },
+    {
+      "work": "战备球与原创配乐音效",
+      "author": "MyHD2",
+      "license": "项目自制"
+    }
+  ],
+  "components": [
+    {
+      "id": "hd2core",
+      "version": "0.1.0",
+      "repo": "Littleduan01/HD2Core",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2core-0.1.0.jar",
+      "buildOrder": 1,
+      "buildSystem": "gradle",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/hd2core-0.1.0.jar",
+      "overwritePolicy": "managed",
+      "size": 142633,
+      "sha256": "8db8e0ecd3559ad0015e3398f6adf7c08cccaf4867e1e94e11e278850e33502b"
+    },
+    {
+      "id": "hd2weapons",
+      "version": "0.3.0",
+      "repo": "Littleduan01/HD2Weapons",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2weapons-0.3.0.jar",
+      "buildOrder": 2,
+      "buildSystem": "gradle",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/hd2weapons-0.3.0.jar",
+      "dependsOn": [
+        "hd2core",
+        "tacz"
+      ],
+      "overwritePolicy": "managed",
+      "size": 16256338,
+      "sha256": "e3a2c215c51901db698faad967adb77ad8ef3016e5c32102a9d4d8a02ffd87e8"
+    },
+    {
+      "id": "hd2enemies",
+      "version": "0.6.5",
+      "repo": "Littleduan01/HD2Enemies",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2enemies-0.6.5.jar",
+      "buildOrder": 3,
+      "buildSystem": "gradle",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/hd2enemies-0.6.5.jar",
+      "dependsOn": [
+        "hd2core",
+        "hd2weapons",
+        "tacz",
+        "geckolib"
+      ],
+      "overwritePolicy": "managed",
+      "size": 5501605,
+      "sha256": "be669f236a1645a1ed7efe6f176a39d187f0770ccdb42475cd3cbdf6768a9ba3"
+    },
+    {
+      "id": "hd2objectives",
+      "version": "0.1.0",
+      "repo": "Littleduan01/HD2Objectives",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2objectives-0.1.0.jar",
+      "buildOrder": 4,
+      "buildSystem": "gradle",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/hd2objectives-0.1.0.jar",
+      "dependsOn": [
+        "hd2core",
+        "hd2weapons",
+        "hd2enemies",
+        "tacz",
+        "geckolib"
+      ],
+      "overwritePolicy": "managed",
+      "size": 573622,
+      "sha256": "c66f853272196afc2771237ada944d5117aba0bf6e1d2d93f9f87037c9a34fd0"
+    },
+    {
+      "id": "hd2mission",
+      "version": "0.1.0",
+      "repo": "Littleduan01/HD2Mission",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2mission-0.1.0.jar",
+      "buildOrder": 5,
+      "buildSystem": "gradle",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/hd2mission-0.1.0.jar",
+      "dependsOn": [
+        "hd2core",
+        "hd2weapons",
+        "hd2objectives",
+        "tacz",
+        "geckolib"
+      ],
+      "overwritePolicy": "managed",
+      "size": 8213032,
+      "sha256": "b3bdbb4ca3e47ac396c5c3f296187a4ec6a642d425b78eb7c785fd928a414936"
+    },
+    {
+      "id": "hd2game",
+      "version": "0.2.2",
+      "repo": "Littleduan01/HD2Game",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2game-0.2.2.jar",
+      "buildOrder": 6,
+      "buildSystem": "gradle",
+      "targets": [
+        "destroyer",
+        "worker-01"
+      ],
+      "relativePath": "plugins/hd2game-0.2.2.jar",
+      "overwritePolicy": "managed",
+      "size": 419080,
+      "sha256": "470d313544bc4a1b42a6346f0a6dcebf68bfd11d90ede9539a06107989b98226"
+    },
+    {
+      "id": "hd2deck",
+      "version": "0.1.0",
+      "repo": "Littleduan01/HD2Deck",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2deck-0.1.0.jar",
+      "buildOrder": 7,
+      "buildSystem": "gradle",
+      "targets": [
+        "destroyer"
+      ],
+      "relativePath": "plugins/hd2deck-0.1.0.jar",
+      "overwritePolicy": "managed",
+      "size": 136225,
+      "sha256": "35da3d53ad865582ee5aa78332056a75ee5b1505c04efeac5f315b1a16f0e9cd"
+    },
+    {
+      "id": "hd2deck-resourcepack",
+      "version": "R3.1",
+      "repo": "Littleduan01/HD2Deck",
+      "tag": "v0.1.0-rc1",
+      "artifact": "HD2Deck-R3.1.zip",
+      "buildOrder": 7,
+      "buildSystem": "gradle-output",
+      "targets": [
+        "client"
+      ],
+      "relativePath": "resourcepacks/HD2Deck-R3.1.zip",
+      "overwritePolicy": "managed",
+      "size": 165289,
+      "sha256": "aff6302076b2a3aa366b83cc5731dc6e86342ac7db99bd65c0da6a09949a291f"
+    },
+    {
+      "id": "hd2proxy",
+      "version": "0.2.0",
+      "repo": "Littleduan01/HD2Proxy",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2proxy-0.2.0.jar",
+      "buildOrder": 8,
+      "buildSystem": "gradle",
+      "targets": [
+        "proxy"
+      ],
+      "relativePath": "plugins/hd2proxy-0.2.0.jar",
+      "overwritePolicy": "managed",
+      "size": 5168560,
+      "sha256": "539dec955e568b5691eaf38bfd12c06504a263a600534f0e61c68113b266458b"
+    },
+    {
+      "id": "hd2bedrockbridge",
+      "version": "0.1.0",
+      "repo": "Littleduan01/HD2BedrockBridge",
+      "tag": "v0.1.0-rc1",
+      "artifact": "hd2bedrocklab.jar",
+      "buildOrder": 9,
+      "buildSystem": "python-javac",
+      "targets": [
+        "destroyer",
+        "worker-01"
+      ],
+      "relativePath": "mods/hd2bedrocklab.jar",
+      "dependsOn": [
+        "hd2core",
+        "hd2weapons",
+        "hd2enemies",
+        "hd2objectives",
+        "hd2mission",
+        "sable"
+      ],
+      "overwritePolicy": "managed",
+      "size": 504980,
+      "sha256": "df2491e082a08d61eb445a72631643290dfe5969bcd5e9dcba8596396b204b2f"
+    }
+  ],
+  "externalDependencies": [
+    {
+      "id": "geckolib",
+      "version": "4.9.2",
+      "artifact": "geckolib-neoforge-1.21.1-4.9.2.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "geckolib",
+      "filenameMatch": "geckolib-neoforge-1.21.1-4.9.2.jar",
+      "officialPage": "https://modrinth.com/mod/geckolib/version/tPkJmim6",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/geckolib-neoforge-1.21.1-4.9.2.jar",
+      "sha256": "5e548466af9ab6aca7a91a7c7d4dc0dc8bc385e22958aed5da0e7bebd0fa3fba"
+    },
+    {
+      "id": "yes-steve-model",
+      "version": "2.6.5-neoforge+mc1.21.1",
+      "artifact": "ysm-2.6.5-neoforge+mc1.21.1-release.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "yes-steve-model",
+      "filenameMatch": "ysm-2.6.5-neoforge+mc1.21.1-release.jar",
+      "officialPage": "https://modrinth.com/mod/yes-steve-model/version/2.6.5-neoforge+mc1.21.1",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/ysm-2.6.5-neoforge+mc1.21.1-release.jar",
+      "sha256": "b285c73d4ec010d9a9be3c53c1bee890cf269645be5f1bcf1c27a2e8e82807cb"
+    },
+    {
+      "id": "sable",
+      "version": "2.0.6+mc1.21.1",
+      "artifact": "sable-neoforge-1.21.1-2.0.6.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "sable",
+      "filenameMatch": "sable-neoforge-1.21.1-2.0.6.jar",
+      "officialPage": "https://modrinth.com/mod/sable/version/2.0.6+mc1.21.1",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/sable-neoforge-1.21.1-2.0.6.jar",
+      "sha256": "9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2"
+    },
+    {
+      "id": "sable-ragdolls",
+      "version": "0.8.1",
+      "artifact": "sable_player_ragdoll-1.21.1-0.8.1.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "sable-ragdolls",
+      "filenameMatch": "sable_player_ragdoll-1.21.1-0.8.1.jar",
+      "officialPage": "https://modrinth.com/mod/sable-ragdolls/version/7VQ9pGev",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/sable_player_ragdoll-1.21.1-0.8.1.jar",
+      "sha256": "52231de8cf20713040e948ec41c0813d8b1eab2e7ec327c1ff5da8bdc3ba33fd"
+    },
+    {
+      "id": "neovelocity",
+      "version": "1.2.6",
+      "artifact": "neovelocity-1.2.6+1.21.1-1.21.5.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "neovelocity",
+      "filenameMatch": "neovelocity-1.2.6",
+      "targets": [
+        "destroyer",
+        "worker-01"
+      ],
+      "relativePath": "mods/neovelocity-1.2.6+1.21.1-1.21.5.jar",
+      "sha256": "9b5816e8fd675266997be41e8c02894d7964c62d2aa747bc9099f3ca9da5bced"
+    },
+    {
+      "id": "spark",
+      "version": "1.10.124-neoforge",
+      "artifact": "spark-1.10.124-neoforge.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "spark",
+      "filenameMatch": "spark-1.10.124-neoforge.jar",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/spark-1.10.124-neoforge.jar",
+      "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db"
+    },
+    {
+      "id": "velocity",
+      "version": "3.5.1",
+      "artifact": "velocity.jar",
+      "sourceType": "papermc",
+      "project": "velocity",
+      "targets": [
+        "proxy"
+      ],
+      "relativePath": "velocity.jar",
+      "sha256": "b4e3164df5377346854dc6cb9e6a78022b1946ff69e89676313f5f6f1c6f0fb3"
+    },
+    {
+      "id": "youer",
+      "version": "1.21.1-9fc7b42a",
+      "artifact": "youer-1.21.1-9fc7b42a-server.jar",
+      "sourceType": "mohistmc",
+      "project": "youer",
+      "mcVersion": "1.21.1",
+      "downloadUrl": "https://api.mohistmc.com/project/youer/1.21.1/builds/latest/download",
+      "targets": [
+        "destroyer",
+        "worker-01"
+      ],
+      "relativePath": "youer-1.21.1-9fc7b42a-server.jar",
+      "sha256": "495c8d3cf805b4b8ad1e0e0ca145269abc49035d340f3ca9634075c1e4c7dbfe"
+    },
+    {
+      "id": "floodgate-velocity",
+      "version": "2.2.5",
+      "artifact": "floodgate-velocity-2.2.5-b143.jar",
+      "sourceType": "geysermc",
+      "project": "floodgate",
+      "platform": "velocity",
+      "targets": [
+        "proxy"
+      ],
+      "bedrockOnly": true,
+      "relativePath": "plugins/floodgate-velocity-2.2.5-b143.jar",
+      "sha256": "6f07bb5e0c7ba31c91cc24e7bbf83b1b6b48105fd23ac54f7b5190edd7720113"
+    },
+    {
+      "id": "viaproxy",
+      "version": "3.5.1",
+      "artifact": "ViaProxy-3.5.1.jar",
+      "sourceType": "github-release",
+      "repo": "ViaVersion/ViaProxy",
+      "tag": "v3.5.1",
+      "targets": [
+        "bedrock-gateway"
+      ],
+      "bedrockOnly": true,
+      "relativePath": "ViaProxy-3.5.1.jar",
+      "sha256": "d2e5a69bea90e3b5d9e1c8be182070f9af22b008d1ba2ddae998bd3961be660c"
+    },
+    {
+      "id": "geckomesh",
+      "version": "1.1-patched",
+      "artifact": "geckomesh-neoforge-1.1-patched.jar",
+      "sourceType": "github-release",
+      "repo": "Littleduan01/MyHD2",
+      "tag": "v0.1.0-rc1",
+      "officialPage": "https://www.curseforge.com/minecraft/mc-mods/geckomesh",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/geckomesh-neoforge-1.1-patched.jar",
+      "sha256": "7ef2f4418fc8251dc57c873d275c5d838bd65caadf3a82bd10acc728bed4fd00",
+      "note": "GeckoMesh 1.1 by Bay4lly (MIT, © 2026 Bay4lly) with MC 1.21.1 / NeoForge compatibility patch; auto-downloaded from MyHD2 release assets."
+    },
+    {
+      "id": "tacz",
+      "version": "1.1.8-hotfix-r6",
+      "artifact": "tacz-neoforge-1.21.1-1.1.8-hotfix-r6.jar",
+      "sourceType": "github-release",
+      "repo": "Littleduan01/TACZ-1.21.1",
+      "branch": "myhd2/exp-0004-e3-mesh-hit",
+      "tag": "v0.1.0-rc1",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "mods/tacz-neoforge-1.21.1-1.1.8-hotfix-r6.jar",
+      "sha256": "1c8eec36f08b5f0a1d392c691c5e64495e3ee6f91bd7b095d1bbdfcfc7be9b87",
+      "note": "MyHD2 fork of MUKSC/TACZ-1.21.1 (GPL-3.0-only code patches; upstream assets unmodified)."
+    },
+    {
+      "id": "zeta-helldivers-gunpack",
+      "version": "latest-1.21.1",
+      "artifact": "zeta_helldivers",
+      "sourceType": "manual-only",
+      "officialPage": "https://www.curseforge.com/minecraft/customization/tacz-helldivers-escalation-of-freedom",
+      "targets": [
+        "destroyer",
+        "worker-01",
+        "client"
+      ],
+      "relativePath": "tacz/zeta_helldivers",
+      "note": "Third-party gunpack by zeta1918 (never redistributed). Download from CurseForge and place into tacz/."
+    }
+  ]
+}
