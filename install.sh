@@ -853,7 +853,7 @@ for n in destroyer worker-01; do
   if [[ "$n" == "destroyer" ]]; then
     NODE_PORT="$DESTROYER_PORT"; NODE_ROLE="DESTROYER"; NODE_LEVEL_TYPE="minecraft\:normal"; NODE_VIEW="10"; NODE_GEN="{}"
   else
-    NODE_PORT="$WORKER_PORT"; NODE_ROLE="MISSION_WORKER"; NODE_LEVEL_TYPE="minecraft\:flat"; NODE_VIEW="24"
+    NODE_PORT="$WORKER_PORT"; NODE_ROLE="MISSION_WORKER"; NODE_LEVEL_TYPE="minecraft\:flat"; NODE_VIEW="10"
     NODE_GEN='{"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:grass_block","height"\:1}],"biome"\:"minecraft\:plains","features"\:false,"lakes"\:false}'
   fi
 
@@ -1038,12 +1038,22 @@ autoTakeover = true"
     podArmor = 0.5"
   fi
 
+  SABLE_TOML="$b_dir/config/sable-common.toml"
+  if [[ ! -f "$SABLE_TOML" ]]; then
+    write_managed_text "$SABLE_TOML" "disable_udp_pipeline = true
+attempt_udp_networking = false"
+  else
+    sed -i -E 's/^disable_udp_pipeline[[:space:]]*=.*/disable_udp_pipeline = true/; s/^attempt_udp_networking[[:space:]]*=.*/attempt_udp_networking = false/' "$SABLE_TOML"
+    grep -qE '^disable_udp_pipeline[[:space:]]*=' "$SABLE_TOML" || printf 'disable_udp_pipeline = true\n' >> "$SABLE_TOML"
+    grep -qE '^attempt_udp_networking[[:space:]]*=' "$SABLE_TOML" || printf 'attempt_udp_networking = false\n' >> "$SABLE_TOML"
+  fi
+
   cat > "$b_dir/start-$n.sh" <<NODESTARTEOF
 #!/usr/bin/env bash
 cd "\$(dirname "\$0")"
 JAVA_BIN="\${JAVA_HOME:+\$JAVA_HOME/bin/java}"
 if [ ! -x "\$JAVA_BIN" ]; then JAVA_BIN="$JAVA_EXE"; fi
-exec "\$JAVA_BIN" -Xms2G -Xmx3G -Dfile.encoding=UTF-8 -Dhd2enemies.combat=true -Dmyhd2.bedrock.production=true -Dmyhd2.bedrock.combat=true -Dmyhd2.bedrock.low=true -Dmyhd2.bedrock.node=$n -jar youer-1.21.1-9fc7b42a-server.jar nogui
+exec "\$JAVA_BIN" -Xms2G -Xmx4G -Dfile.encoding=UTF-8 -Dhd2enemies.combat=true -Dmyhd2.bedrock.production=true -Dmyhd2.bedrock.combat=true -Dmyhd2.bedrock.low=true -Dmyhd2.bedrock.node=$n -jar youer-1.21.1-9fc7b42a-server.jar nogui
 NODESTARTEOF
   chmod +x "$b_dir/start-$n.sh"
 done

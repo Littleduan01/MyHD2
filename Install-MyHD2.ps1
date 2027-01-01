@@ -6,7 +6,7 @@
     .\Install-MyHD2.ps1 -Mode client -TargetDir C:\MyHD2-Client -LocalDepsDir D:\my-deps -NoPrompt
     .\Install-MyHD2.ps1 -Mode bedrock
 #>
-# MYHD2_INSTALLER_REV: 20261231-r5
+# MYHD2_INSTALLER_REV: 20270101-r1
 [CmdletBinding()]
 param(
     [ValidateSet('', 'server', 'client', 'bedrock')]
@@ -144,6 +144,75 @@ function Write-Utf8NoBom([string]$Path, [string]$Content, [switch]$CrLf) {
     if ($CrLf) { $norm = $norm -replace "`n", "`r`n" }
     $enc = New-Object System.Text.UTF8Encoding($false)
     [IO.File]::WriteAllText($Path, $norm, $enc)
+}
+
+# Sable 的 UDP 通道会向「玩家连接的地址:端口」发 UDP 认证；经 Velocity 代理 + 仅转发 TCP 的 NAT 时
+# 该 UDP 端口没人监听，客户端报 PortUnreachableException，驱逐舰等子层移动会一顿一顿。
+# 默认关闭 UDP 通道、让 Sable 走 TCP 回退（子层移动延迟略高但不卡）。
+$script:SableCommonTomlDefault = @'
+#Whether sub-levels can split when parts are separated
+sub_level_splitting = true
+#Sub-level splitting heatmap steps that take place per tick
+# Default: 200
+# Range: > 1
+sub_level_splitting_heatmap_steps = 200
+#The distance to network sub-levels to players at
+# Default: 320.0
+# Range: 1.0 ~ 1.7976931348623157E308
+sub_level_tracking_range = 320.0
+#Keeps sub-levels with intersecting players from unloading at all
+sub_levels_with_players_cannot_unload = true
+#The minimum y coordinate sub-levels can exist at
+# Default: -10000.0
+# Range: -Infinity ~ Infinity
+sub_level_remove_min = -10000.0
+#The maximum y coordinate sub-levels can exist at
+# Default: 100000.0
+# Range: -Infinity ~ Infinity
+sub_level_remove_max = 100000.0
+#The fraction of velocity that is retained when a sub-level is loaded in. A value of 0.0 will indicate that no velocity should be carried over, while a value of 1.0 would carry over 100% of velocity on load.
+# Default: 0.9
+# Range: 0.0 ~ 1.0
+sub_level_velocity_retained_on_load = 0.9
+#The strength multiplier applied to sub-level punching impulses
+# Default: 2.1
+# Range: 0.0 ~ Infinity
+sub_level_punch_strength_multiplier = 2.1
+#The strength multiplier applied to the vertical component of downward sub-level punching impulses (to prevent jumping by punching the ground while standing on something light)
+# Default: 0.175
+# Range: 0.0 ~ Infinity
+sub_level_punch_downward_strength_multiplier = 0.175
+#The cooldown in ticks between sub-level punches
+# Default: 3
+# Range: > 0
+sub_level_punch_cooldown_ticks = 3
+#If the entire Sable UDP Networking pipeline should be disabled. This can improve compatibility with certain mods like Replay mod and certain networking setups, but will have worse performance and latency for networking sub-levels.
+disable_udp_pipeline = true
+#If Sable should attempt to authenticate with clients and send them sub-level movement data over UDP
+attempt_udp_networking = false
+#If Sable should log when saving sub-levels for a dimension.
+sub_level_saving_log_message = true
+#If Sable should use verbose logging for its serialization system and the holding chunk-map. Not recommended- for debugging purposes only.
+verbose_serialization_logging = false
+'@
+function Set-SableUdpDisabled([string]$ConfigPath) {
+    if (-not (Test-Path $ConfigPath)) {
+        Write-Utf8NoBom $ConfigPath $script:SableCommonTomlDefault
+        return
+    }
+    $txt = Get-Content -Path $ConfigPath -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
+    if ($null -eq $txt) { $txt = '' }
+    if ($txt -match '(?m)^disable_udp_pipeline\s*=') {
+        $txt = [regex]::Replace($txt, '(?m)^disable_udp_pipeline\s*=.*$', 'disable_udp_pipeline = true')
+    } else {
+        $txt = $txt.TrimEnd() + "`ndisable_udp_pipeline = true"
+    }
+    if ($txt -match '(?m)^attempt_udp_networking\s*=') {
+        $txt = [regex]::Replace($txt, '(?m)^attempt_udp_networking\s*=.*$', 'attempt_udp_networking = false')
+    } else {
+        $txt = $txt.TrimEnd() + "`nattempt_udp_networking = false"
+    }
+    Write-Utf8NoBom $ConfigPath ($txt + "`n")
 }
 
 function Write-AnsiFile([string]$Path, [string]$Content) {
@@ -1569,7 +1638,7 @@ $dbYamlBlock
     $serverTaczDirs = @()
     foreach ($bn in @(
         @{name='destroyer'; port=$DestroyerPort; role='DESTROYER'; levelType='minecraft\:normal'; viewDist=10; genSettings='{}'},
-        @{name='worker-01'; port=$WorkerPort; role='MISSION_WORKER'; levelType='minecraft\:flat'; viewDist=24; genSettings='{"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:grass_block","height"\:1}],"biome"\:"minecraft\:plains","features"\:false,"lakes"\:false}'}
+        @{name='worker-01'; port=$WorkerPort; role='MISSION_WORKER'; levelType='minecraft\:flat'; viewDist=10; genSettings='{"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:grass_block","height"\:1}],"biome"\:"minecraft\:plains","features"\:false,"lakes"\:false}'}
     )) {
         if ($nodes -contains $bn.name) {
             $bDir = Join-Path $TargetDir $bn.name
@@ -1788,7 +1857,9 @@ enableDive = true
 	podArmor = 0.5
 "@
             }
-            $nodeJvmFlags = "-Xms2G -Xmx3G -Dfile.encoding=UTF-8 -Dhd2enemies.combat=true -Dmyhd2.bedrock.production=true -Dmyhd2.bedrock.combat=true -Dmyhd2.bedrock.low=true -Dmyhd2.bedrock.node=$($bn.name)"
+            $sableToml = Join-Path $bDir 'config\sable-common.toml'
+            Set-SableUdpDisabled -ConfigPath $sableToml
+            $nodeJvmFlags = "-Xms2G -Xmx4G -Dfile.encoding=UTF-8 -Dhd2enemies.combat=true -Dmyhd2.bedrock.production=true -Dmyhd2.bedrock.combat=true -Dmyhd2.bedrock.low=true -Dmyhd2.bedrock.node=$($bn.name)"
             Write-Utf8NoBom (Join-Path $bDir "start-$($bn.name).bat") (New-NodeStartBat -JavaHint $detectedJava -JvmFlags $nodeJvmFlags -JarName 'youer-1.21.1-9fc7b42a-server.jar' -ExtraArgs 'nogui') -CrLf
         }
     }
@@ -2025,6 +2096,8 @@ enableDive = true
 	podArmor = 0.5
 "@
     }
+    $cliSableToml = Join-Path $TargetDir 'config\sable-common.toml'
+    Set-SableUdpDisabled -ConfigPath $cliSableToml
     $priorKeybindsPreset = ''
     if (Test-Path $statePath -PathType Leaf) {
         try {

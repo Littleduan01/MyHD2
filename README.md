@@ -62,6 +62,11 @@ MYHD2_DB_MODE=auto MYHD2_ACCEPT_EULA=1 MYHD2_NO_PROMPT=1 ./install.sh server
 ## 外部依赖与枪包说明
 
 - **脚本自动下载**：MyHD2 修改版 TaCZ（`Littleduan01/TACZ-1.21.1` 分支 `myhd2/exp-0004-e3-mesh-hit`）、GeckoLib 4.9.2、GeckoMesh 1.1-patched（原作者 `Bay4lly`，MIT 协议，已随 Release 自动下发，避免下载到 MC 26.1 不兼容版本）、Yes Steve Model 2.6.5（[Modrinth](https://modrinth.com/mod/yes-steve-model/version/2.6.5-neoforge+mc1.21.1)）、Sable 2.0.6、Sable: Ragdolls 0.8.1、NeoVelocity 1.2.6、Spark 1.10.124、Velocity 3.5.1、Youer 1.21.1、Floodgate、ViaProxy 3.5.1、以及服务端专用 **MySQL 8.0.42**（优先复用本机已安装的 MySQL 8.x 程序目录并创建独立数据目录，若未安装则自动从 Oracle 官方 CDN 下载便携版 ZIP）。
+- **客户端优化模组（仅客户端，自动下载）**：Sodium 0.8.13（注意：Sable 内置 Veil 要求 Sodium ≥ 0.8.12-alpha.2 且本包锁定 NeoForge 21.1.249，0.8.14+ 需要 NeoForge 21.1.262+，因此固定 0.8.13）、EntityCulling 1.12.3、ImmediatelyFast 1.6.16、FerriteCore 7.0.3、ModernFix 5.29.2。
+- **默认性能配置（安装时写入，已有文件则就地修正对应项）**：
+  - `config/sable-common.toml`：`disable_udp_pipeline = true`、`attempt_udp_networking = false`。Sable 的 UDP 通道要求入口端口同时放通 UDP；经 Velocity 代理或仅转发 TCP 的 NAT 时认证包被 ICMP 拒绝（客户端日志 `PortUnreachableException`），驱逐舰等子层移动会一顿一顿，关掉后走 TCP 回退。
+  - `worker-01/server.properties`：`view-distance=10`（原 24 会在进任务/探图时造成大片区块加载卡顿）。
+  - 节点启动脚本（`start-destroyer.bat` / `start-worker-01.bat` / `start-destroyer.sh` / `start-worker-01.sh`）：堆上限 `-Xmx4G`（原 3G，GC 停顿 30~50 ms 偶发）。
 - **枪包自动安装**：
   - **ZETA 绝地潜兵枪包**（`zeta_helldivers`）：前往 CurseForge 下载 [`[TaCZ]Helldivers:Escalation of freedom`](https://www.curseforge.com/minecraft/customization/tacz-helldivers-escalation-of-freedom) 后，安装脚本支持直接提供**已解压的枪包文件夹**或 `.zip` 文件自动安装（也可通过 `-GunpackPath <路径>` 指定）。
 

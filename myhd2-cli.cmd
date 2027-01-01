@@ -3,7 +3,7 @@ setlocal EnableExtensions
 chcp 65001 >nul
 
 set "RELEASE_VER=v0.1.0-rc1"
-set "INSTALLER_REV=20261231-r5"
+set "INSTALLER_REV=20270101-r1"
 set "GIT_OWNER=Littleduan01"
 set "SCRIPT_DIR=%~dp0"
 set "LOCAL_PS=%SCRIPT_DIR%Install-MyHD2.ps1"

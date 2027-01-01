@@ -340,6 +340,71 @@
       "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db"
     },
     {
+      "id": "sodium",
+      "version": "0.8.13+mc1.21.1",
+      "artifact": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "sodium",
+      "filenameMatch": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "targets": [
+        "client"
+      ],
+      "relativePath": "mods/sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "sha256": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d"
+    },
+    {
+      "id": "entityculling",
+      "version": "1.12.3",
+      "artifact": "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "entityculling",
+      "filenameMatch": "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+      "targets": [
+        "client"
+      ],
+      "relativePath": "mods/entityculling-neoforge-1.12.3-mc1.21.1.jar",
+      "sha256": "a56939ac00f863e561c6e366561ccab75c30456ec35d15ecf754e5a6fa9571c4"
+    },
+    {
+      "id": "ferrite-core",
+      "version": "7.0.3-neoforge",
+      "artifact": "ferritecore-7.0.3-neoforge.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "ferrite-core",
+      "filenameMatch": "ferritecore-7.0.3-neoforge.jar",
+      "targets": [
+        "client"
+      ],
+      "relativePath": "mods/ferritecore-7.0.3-neoforge.jar",
+      "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+    },
+    {
+      "id": "immediatelyfast",
+      "version": "1.6.16+1.21.1-neoforge",
+      "artifact": "ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "immediatelyfast",
+      "filenameMatch": "ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar",
+      "targets": [
+        "client"
+      ],
+      "relativePath": "mods/ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar",
+      "sha256": "ba544000076d6c142c8a166f9b6319e3344223ca93265538ded6f48d67a98e21"
+    },
+    {
+      "id": "modernfix",
+      "version": "5.29.2+mc1.21.1",
+      "artifact": "modernfix-neoforge-5.29.2+mc1.21.1.jar",
+      "sourceType": "modrinth",
+      "modrinthSlug": "modernfix",
+      "filenameMatch": "modernfix-neoforge-5.29.2+mc1.21.1.jar",
+      "targets": [
+        "client"
+      ],
+      "relativePath": "mods/modernfix-neoforge-5.29.2+mc1.21.1.jar",
+      "sha256": "6158bb73d1bd055d8266e577e8e8507cfcb345c2608fee82fab985b9fc69fb2d"
+    },
+    {
       "id": "velocity",
       "version": "3.5.1",
       "artifact": "velocity.jar",
