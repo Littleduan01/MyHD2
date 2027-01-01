@@ -67,6 +67,7 @@ show_credits() {
   echo "  粒子效果: Superkat32 / ENC_Euphony (MIT)"
   echo "  GeckoMesh 网格渲染: Bay4lly (MIT)"
   echo "  增援图标: Dogo314"
+  echo "  绝地潜兵枪包: zeta2002 / Alumite / Rhodes_koei / RABasya (CC BY-NC-ND 4.0，CurseForge 自行下载)"
   echo "  战备球与原创配乐音效: MyHD2 项目自制"
   echo "===================================="
   echo ""
@@ -513,7 +514,7 @@ case "$MODE" in
 esac
 
 echo "=== MyHD2 Installer ($RELEASE_VER) ==="
-echo "Credits: create-xiaoyu (MIT) | Superkat32 & ENC_Euphony (MIT) | Dogo314 | MyHD2"
+echo "Credits: create-xiaoyu (MIT) | Superkat32 & ENC_Euphony (MIT) | Dogo314 | zeta2002, Alumite, Rhodes_koei, RABasya | MyHD2"
 
 if ! command -v curl >/dev/null 2>&1; then die "缺少 curl，请先安装（如 apt install curl）。"; fi
 if ! command -v python3 >/dev/null 2>&1; then die "缺少 python3，请先安装（如 apt install python3）。"; fi
@@ -1264,7 +1265,7 @@ if [[ $GUN_COUNT -le 0 || -z "$STAGED_GECKOMESH" ]]; then
   echo "------------------------------------"
   warn "以下第三方组件未自动安装，请前往官方页面手动下载："
   if [[ $GUN_COUNT -le 0 ]]; then
-    echo "  1. 绝地潜兵枪包 ([TaCZ]Helldivers:Escalation of freedom) —— 尚未安装"
+    echo "  1. 绝地潜兵枪包 ([TaCZ] Helldivers: Escalation of Freedom，作者: zeta2002 / Alumite / Rhodes_koei / RABasya) —— 尚未安装"
     echo "     官方下载: ${PROTO}//${HOST_CURSEFORGE}/minecraft/customization/tacz-helldivers-escalation-of-freedom"
     echo "     安装方式: 放入各节点 tacz/ 目录，或重新运行脚本并输入枪包文件夹 / .zip 路径"
   fi

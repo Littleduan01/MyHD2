@@ -1,6 +1,6 @@
 # MyHD2 · 基岩版加入指南（Windows / Android）
 
-> **创作者与许可**：星图辉光 `create-xiaoyu` ｜ 粒子效果 `Superkat32`、`ENC_Euphony` ｜ 增援图标 `Dogo314` ｜ 战备球与原创配乐音效 `MyHD2`
+> **创作者与许可**：星图辉光 `create-xiaoyu` ｜ 粒子效果 `Superkat32`、`ENC_Euphony` ｜ 增援图标 `Dogo314` ｜ 绝地潜兵枪包 `zeta2002`、`Alumite`、`Rhodes_koei`、`RABasya` ｜ 战备球与原创配乐音效 `MyHD2`
 
 基岩版玩家无需安装 Java、NeoForge 或客户端 Mod，直接连接已启用基岩互通的 MyHD2 服务器即可。
 

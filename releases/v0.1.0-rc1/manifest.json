@@ -34,6 +34,11 @@
       "license": "项目方提供"
     },
     {
+      "work": "绝地潜兵枪包 ([TaCZ] Helldivers: Escalation of Freedom)",
+      "author": "zeta2002 (CurseForge: zeta1918) / Alumite / Rhodes_koei / RABasya",
+      "license": "CC BY-NC-ND 4.0 (手动下载，不二次分发)"
+    },
+    {
       "work": "战备球与原创配乐音效",
       "author": "MyHD2",
       "license": "项目自制"
@@ -505,7 +510,7 @@
         "client"
       ],
       "relativePath": "tacz/zeta_helldivers",
-      "note": "Third-party gunpack by zeta1918 (never redistributed). Download from CurseForge and place into tacz/."
+      "note": "Third-party gunpack by zeta2002 (CurseForge: zeta1918), Alumite, Rhodes_koei, and RABasya (CC BY-NC-ND 4.0, never redistributed). Download from CurseForge and place into tacz/."
     }
   ]
 }

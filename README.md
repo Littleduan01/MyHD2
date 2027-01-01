@@ -1,6 +1,6 @@
 # MyHD2
 
-> **创作者与致谢**：星图辉光 `create-xiaoyu` ｜ 粒子效果 `Superkat32`、`ENC_Euphony` ｜ 增援图标 `Dogo314` ｜ 战备球与原创配乐音效 `MyHD2`（完整声明见 [`CREDITS.md`](CREDITS.md)）
+> **创作者与致谢**：星图辉光 `create-xiaoyu` ｜ 粒子效果 `Superkat32`、`ENC_Euphony` ｜ 增援图标 `Dogo314` ｜ 绝地潜兵枪包 `zeta2002`、`Alumite`、`Rhodes_koei`、`RABasya` ｜ 战备球与原创配乐音效 `MyHD2`（完整声明见 [`CREDITS.md`](CREDITS.md)）
 
 **MyHD2** 将《Helldivers 2》的武器穿透手感、虫族精确部位破坏、超级驱逐舰舰桥与任务撤离闭环带入 **Minecraft 1.21.1（NeoForge 21.1.249 / Youer / Velocity）**。
 
@@ -68,7 +68,7 @@ MYHD2_DB_MODE=auto MYHD2_ACCEPT_EULA=1 MYHD2_NO_PROMPT=1 ./install.sh server
   - `worker-01/server.properties`：`view-distance=10`（原 24 会在进任务/探图时造成大片区块加载卡顿）。
   - 节点启动脚本（`start-destroyer.bat` / `start-worker-01.bat` / `start-destroyer.sh` / `start-worker-01.sh`）：堆上限 `-Xmx4G`（原 3G，GC 停顿 30~50 ms 偶发）。
 - **枪包自动安装**：
-  - **ZETA 绝地潜兵枪包**（`zeta_helldivers`）：前往 CurseForge 下载 [`[TaCZ]Helldivers:Escalation of freedom`](https://www.curseforge.com/minecraft/customization/tacz-helldivers-escalation-of-freedom) 后，安装脚本支持直接提供**已解压的枪包文件夹**或 `.zip` 文件自动安装（也可通过 `-GunpackPath <路径>` 指定）。
+  - **绝地潜兵枪包**（`zeta_helldivers`，作者：`zeta2002` / CurseForge `zeta1918`、`Alumite`、`Rhodes_koei`、`RABasya`）：前往 CurseForge 下载 [`[TaCZ] Helldivers: Escalation of Freedom`](https://www.curseforge.com/minecraft/customization/tacz-helldivers-escalation-of-freedom) 后，安装脚本支持直接提供**已解压的枪包文件夹**或 `.zip` 文件自动安装（也可通过 `-GunpackPath <路径>` 指定；本项目不打包、不二次分发）。
 
 ## 开发者模块索引（锁定标签 `v0.1.0-rc1`）
 

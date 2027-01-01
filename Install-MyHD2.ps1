@@ -87,6 +87,7 @@ function Show-Credits {
     Write-Host "  粒子效果: Superkat32 / ENC_Euphony (MIT)"
     Write-Host "  GeckoMesh 网格渲染: Bay4lly (MIT)"
     Write-Host "  增援图标: Dogo314"
+    Write-Host "  绝地潜兵枪包: zeta2002 / Alumite / Rhodes_koei / RABasya (CC BY-NC-ND 4.0，CurseForge 自行下载)"
     Write-Host "  战备球与原创配乐音效: MyHD2 项目自制"
     Write-Host "====================================" -ForegroundColor Magenta
     Write-Host ""
@@ -2164,7 +2165,7 @@ if ($missingGunpack -or $missingGeckoMesh) {
     Write-Host "[提示] 以下第三方组件未自动安装，请前往官方页面手动下载：" -ForegroundColor Yellow
     if ($missingGunpack) {
         $zetaUrl = "${Proto}${HostCurseForge}/minecraft/customization/tacz-helldivers-escalation-of-freedom"
-        Write-Host "  1. 绝地潜兵枪包 ([TaCZ]Helldivers:Escalation of freedom) —— 尚未安装" -ForegroundColor Yellow
+        Write-Host "  1. 绝地潜兵枪包 ([TaCZ] Helldivers: Escalation of Freedom，作者: zeta2002 / Alumite / Rhodes_koei / RABasya) —— 尚未安装" -ForegroundColor Yellow
         Write-Host "     官方下载: $zetaUrl"
         Write-Host "     安装方式: 放入 tacz/ 目录，或重新运行脚本拖入已解压的枪包文件夹 / .zip"
     }
